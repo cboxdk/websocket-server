@@ -13,7 +13,7 @@
 #
 # Build stage: Composer dependencies
 #
-FROM ghcr.io/cboxdk/php-baseimages/php-cli:8.5-trixie-v2@sha256:237aeea35765ba52ce8058ed8a3e2399e07811c4325206873b87239920488f14 AS build
+FROM ghcr.io/cboxdk/php-baseimages/php-cli:8.5-trixie-v2@sha256:699f9407bc568c81f6e9044dbf62b09a363640a58d0ec21fcea69bc12dec093f AS build
 
 WORKDIR /app
 
@@ -30,7 +30,7 @@ RUN composer dump-autoload --optimize --no-dev
 #
 # Production image
 #
-FROM ghcr.io/cboxdk/php-baseimages/php-fpm-nginx:8.5-trixie-rootless-v2@sha256:e0f9e71685ac9a7949172b288dba3ad0497394d7ac66e2170f57320717c7d2b9
+FROM ghcr.io/cboxdk/php-baseimages/php-fpm-nginx:8.5-trixie-rootless-v2@sha256:78b5fa6fdbfdccfe7339eb1d60abd661d59b06f04bacdc9792806dcd6319ced0
 
 LABEL org.opencontainers.image.source="https://github.com/cboxdk/websocket-server"
 LABEL org.opencontainers.image.description="Cbox WebSocket Server powered by Laravel Reverb"
